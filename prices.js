@@ -13,9 +13,10 @@
       var v = p[el.getAttribute("data-price")];
       if (v) el.textContent = fmt(v, el.getAttribute("data-fmt"));
     });
+    document.querySelectorAll("[data-trial]").forEach(function (el) { el.textContent = String(p.trial_days || 30); });
     document.dispatchEvent(new CustomEvent("ows-prices", { detail: p }));
   }
-  apply({ card: C.cardPrice || 100, yearly: C.yearlyPrice || 1000, venmo: C.venmoPrice || 80 });
+  apply({ card: C.cardPrice || 100, yearly: C.yearlyPrice || 1000, venmo: C.venmoPrice || 80, trial_days: C.trialDays || 30 });
   if (C.ownerBotUrl && window.fetch) {
     fetch(C.ownerBotUrl + "/api/billing/v1/prices").then(function (r) { return r.ok ? r.json() : null; })
       .then(function (p) { if (p && p.card) apply(p); }).catch(function () {});

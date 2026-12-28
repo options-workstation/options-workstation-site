@@ -61,7 +61,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px"><legend style="font-size: 14px; font-weight: 600; margin-bottom: 8px">Choose a plan</legend>
 <label class="plan"><input type="radio" name="plan" value="MONTHLY" checked><span><b>Pro, monthly</b><small><span data-price="card">$100</span> / month</small></span></label>
 <label class="plan"><input type="radio" name="plan" value="YEARLY"><span><b>Pro, yearly</b><small><span data-price="yearly">$1,000</span> / year (about 2 months free)</small></span></label>
-<label class="plan"><input type="radio" name="plan" value="TRIAL"><span><b>14-day free trial</b><small>Paper mode only. Card needed; charged <span data-price="card">$100</span> / month after 14 days unless you cancel</small></span></label>
+<label class="plan"><input type="radio" name="plan" value="TRIAL"><span><b><span data-trial>30</span>-day free trial</b><small>Paper mode only. Card needed; charged <span data-price="card">$100</span> / month after <span data-trial>30</span> days unless you cancel</small></span></label>
 </fieldset>
 <div style="display: flex; flex-direction: column; gap: 6px"><label for="name" style="font-size: 14px; font-weight: 600">Full name</label><input id="name" autocomplete="name" maxlength="120" style="width: 100%; box-sizing: border-box; min-height: 48px; background: #0a0f15; border: 1px solid #263241; border-radius: 12px; color: #e8eef5; padding: 0 14px; font: inherit"></div>
 <div style="display: flex; flex-direction: column; gap: 6px"><label for="email" style="font-size: 14px; font-weight: 600">Email</label><input id="email" type="email" autocomplete="email" maxlength="200" placeholder="you@example.com" style="width: 100%; box-sizing: border-box; min-height: 48px; background: #0a0f15; border: 1px solid #263241; border-radius: 12px; color: #e8eef5; padding: 0 14px; font: inherit"><span style="font-size: 13px; color: #9fb0c2">Your license key and receipts go here.</span></div>
@@ -96,13 +96,15 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
   var PLANS = {
     MONTHLY: { name: "Pro, monthly", price: "$100", due: "$100.00", note: "Renews monthly. Cancel anytime.", code: true },
     YEARLY: { name: "Pro, yearly", price: "$1,000", due: "$1,000.00", note: "Renews yearly. Cancel anytime.", code: false },
-    TRIAL: { name: "14-day free trial", price: "$0", due: "$0.00", note: "Paper mode only. Then $100 / month (less with a discount code) unless you cancel before day 14.", code: true }
+    TRIAL: { name: "30-day free trial", price: "$0", due: "$0.00", note: "Paper mode only. Then $100 / month (less with a discount code) unless you cancel before day 30.", code: true }
   };
   function money(v, cents) { return "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: 2 }); }
   function livePrices(p) {   // the owner's current prices (prices.js), replacing the defaults above
     PLANS.MONTHLY.price = money(p.card); PLANS.MONTHLY.due = money(p.card, true);
     PLANS.YEARLY.price = money(p.yearly); PLANS.YEARLY.due = money(p.yearly, true);
-    PLANS.TRIAL.note = "Paper mode only. Then " + money(p.card) + " / month (less with a discount code) unless you cancel before day 14.";
+    var td = p.trial_days || 30;
+    PLANS.TRIAL.name = td + "-day free trial";
+    PLANS.TRIAL.note = "Paper mode only. Then " + money(p.card) + " / month (less with a discount code) unless you cancel before day " + td + ".";
     if ($("sum-plan")) show();
   }
   if (window.OWS_PRICES) livePrices(window.OWS_PRICES);

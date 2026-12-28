@@ -95,7 +95,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
       .then(function (j) {
         if (j && j.key) {
           $("key").value = j.key;
-          $("badge").textContent = j.tier === "TRIAL" ? "Payment set up · 14-day trial active" : "Payment received · Pro active";
+          $("badge").textContent = j.tier === "TRIAL" ? "Payment set up · free trial active" : "Payment received · Pro active";
           $("lead").textContent = "Welcome, " + j.name + ". Your key is below" + (j.emailed ? " and we've emailed it to you too" : "") + ". Copy it now and keep it somewhere safe: this page only shows it for an hour.";
         } else if (++tries < 30) { setTimeout(poll, 2000); }
         else { $("key").value = "Check your email"; $("badge").textContent = "Payment received"; $("lead").textContent = "Your key is taking longer than usual. It will arrive by email; if it doesn't within 10 minutes, contact us."; }
