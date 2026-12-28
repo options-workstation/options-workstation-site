@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><!-- remove after the lawyer signs off -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect Webull · Options Workstation</title>
+<meta name="description" content="Trading software that scans, scores and manages options trades on your own Webull account, with hard risk limits you control.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#06080c}
+a{color:#5fd4ff}a:hover{color:#9be4ff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none}
+.card{background:linear-gradient(180deg,#0f151d,#0b1016);border:1px solid #1d2733;border-radius:18px}
+details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-marker{display:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(78,240,166,.7)}70%{box-shadow:0 0 0 9px rgba(78,240,166,0)}100%{box-shadow:0 0 0 0 rgba(78,240,166,0)}}
+.live{animation:pulse 2s infinite}
+@media (prefers-reduced-motion: reduce){.live{animation:none}}
+@media (max-width: 820px){.cols{grid-template-columns:minmax(0,1fr) !important}.cols4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.hero-h{font-size:42px !important;letter-spacing:-1px !important}.sec-h{font-size:32px !important}}
+
+html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+.plan{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid #263241;border-radius:12px;background:#0a0f15;cursor:pointer}
+.plan:has(input:checked){border-color:#4ef0a6;box-shadow:0 0 0 1px #4ef0a6 inset}
+.plan input{accent-color:#4ef0a6;margin-top:4px;width:18px;height:18px;flex:none}
+.plan b{display:block}.plan small{display:block;color:#9fb0c2;font-size:13px;margin-top:2px}
+#pay[disabled]{opacity:.6;cursor:wait}
+
+/* Faint sideways candlestick chart behind the hero (decoration only, no real data) */
+.chart-bg { position: relative; isolation: isolate; }
+.chart-bg::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 720px; z-index: -1; pointer-events: none;
+  background: url("chart-bg.svg") center / cover no-repeat; opacity: .2;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 70%, transparent 100%);
+          mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 70%, transparent 100%); }
+</style>
+<style>
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding:28px}
+.num{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;background:#0d2a1f;color:#4ef0a6;border:1px solid #1f5a42}
+.step h2{margin:0 0 6px;font-family:'Space Grotesk',sans-serif;font-size:24px;letter-spacing:-.3px}
+.step p{margin:0 0 10px;color:#c9d4df}
+.shot{display:block;max-width:100%;height:auto;border-radius:12px;border:1px solid #263241;margin-top:12px;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.tip{border:1px solid #263241;background:#0a0f15;border-radius:12px;padding:12px 14px;font-size:14px;color:#c9d4df;margin-top:12px}
+.tip b{color:#ffd36b}
+@media (max-width:640px){.step{grid-template-columns:minmax(0,1fr);padding:22px}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Options Workstation">
+<meta property="og:title" content="Options Workstation: your own options trading bot">
+<meta property="og:description" content="Trading software that scans, scores and manages options trades on your own account, with hard risk limits you control.">
+<meta property="og:url" content="https://getoptionsworkstation.com/">
+<meta property="og:image" content="https://getoptionsworkstation.com/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Options Workstation logo over a candlestick chart">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://getoptionsworkstation.com/img/og-image.jpg">
+</head>
+<body>
+<div style="background: #06080c; color: #e8eef5; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
+
+<header style="border-bottom: 1px solid #141c26; background: #070a0f">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 20px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; color: #e8eef5; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 28 28"><rect width="28" height="28" rx="8" fill="#5fd4ff"></rect><path d="M6 19l5-6 4 3 7-9" fill="none" stroke="#06080c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Options Workstation</a>
+<a href="welcome.html" style="margin-left: auto; color: #9fb0c2; text-decoration: none; font-size: 15px">← Back to member setup</a>
+</div>
+</header><div class="chart-bg"><main style="max-width: 900px; margin: 0 auto; padding: 56px 24px 72px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: #5fd4ff">Setup guide</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.1; letter-spacing: -1px">Connect your Webull paper account</h1>
+<p style="margin: 0; color: #c9d4df; font-size: 17px">About 5 minutes. Your bot trades a Webull <b>paper</b> (practice) account, so no real money is used. You need two things from Webull, an <b>App Key</b> and an <b>App Secret</b>, and you paste them into your bot's Setup page.</p>
+<div class="tip" style="margin-top:4px"><b>Use a computer.</b> Webull lets you get API keys only on its website (webull.com), not in the phone app. You need a Webull account first; signing up is free.</div>
+</div>
+<section class="card step"><div class="num">1</div><div style="min-width:0"><h2>Open the Developer Console</h2><p>Log in at <b>webull.com</b>. Click your <b>profile picture</b> in the top right, then <b>Developer Console</b>.</p><img class="shot" src="img/webull/1-developer-console.jpg" alt="Webull profile menu with Developer Console outlined" loading="lazy"></div></section>
+<section class="card step"><div class="num">2</div><div style="min-width:0"><h2>Switch to paperTrade</h2><p>At the top left of the Developer Console, click <b>paperTrade</b>, then <b>Confirm Switch</b>. Everything from here on is simulated; no real orders are placed.</p><div class="tip"><b>Asked for your trading password?</b> That screen is for the live side. You don't need it here: just switch to paperTrade.</div><img class="shot" src="img/webull/2-papertrade-switch.jpg" alt="Developer Console with the paperTrade switch and the Confirm Switch button outlined" loading="lazy"></div></section>
+<section class="card step"><div class="num">3</div><div style="min-width:0"><h2>Open API Keys and apply</h2><p>In the left menu, click <b>API Keys</b>. The first time, click <b>Apply for OpenAPI for PaperTrade</b>. Webull says paper approval is automatic and usually takes a few minutes. Refresh the page if it still says pending.</p><img class="shot" src="img/webull/3-api-keys.jpg" alt="paperTrade menu with API Keys outlined" loading="lazy" style="max-width:360px"></div></section>
+<section class="card step"><div class="num">4</div><div style="min-width:0"><h2>Create your keys</h2><ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px"><li>Click <b>Register an API Application</b>.</li><li>Give it any name (for example <i>My Trading Bot</i>). Leave <b>Market Data</b> and <b>Trading</b> ticked, and click <b>Submit</b>.</li><li>Click <b>Generate Key</b>. A window shows your <b>App Key</b> and <b>App Secret</b>.</li></ol><div class="tip"><b>Copy both right away.</b> Webull shows the App Secret only once. Paste them somewhere safe for a minute (a note on your own computer). Lost it? Click <b>Reset Key</b> to make a new pair.</div><div class="tip"><b>Keep them private.</b> Never email them to anyone, including us. They only go into your own bot.</div></div></section>
+<section class="card step"><div class="num">5</div><div style="min-width:0"><h2>Paste them into your bot</h2><p>Open your bot. On the Dashboard tap <b>Finish setting up your bot</b> (or open <b>Setup</b> from the menu). Paste the <b>App Key</b> and <b>App Secret</b> and tap <b>Save</b>. Your bot starts using them right away.</p><p>Then go to <b>Broker</b> and tap <b>Run read-only checks</b> to confirm it can see your paper account.</p><div class="tip"><b>Account ID is optional.</b> Leave it blank and your bot picks your paper <b>Individual Margin</b> account by itself. If you want a different one, its ID is on the paperTrade <b>Account Dashboard</b> (below). Note: if you ever click <b>Reset</b> on your paper accounts, Webull gives them new IDs.</div><img class="shot" src="img/webull/4-paper-accounts.jpg" alt="paperTrade Account Dashboard showing Individual Cash and Individual Margin accounts, IDs blurred" loading="lazy"></div></section>
+<section class="card step"><div class="num">6</div><div style="min-width:0"><h2>Optional: live option prices</h2><p>Without it, your bot uses free option prices that can be delayed. Webull sells a real-time options data feed for its API (OPRA, about $4.99 a month, billed by Webull). We recommend it before you ever trade real money. Your bot's Setup page shows whether it is getting live prices.</p></div></section>
+<p style="margin: 8px 0 0; color: #9fb0c2; font-size: 14px">Stuck anywhere? Email <a class="mail" href="#">us</a>. Include your license key, never your passwords or broker keys.</p>
+</main></div><footer style="border-top: 1px solid #141c26; background: #070a0f"><div style="max-width: 1200px; margin: 0 auto; padding: 26px 24px; font-size: 13px; color: #9fb0c2">Options and futures trading involves substantial risk of loss. Options Workstation is trading software, not investment advice. © 2026 Options Workstation · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="risk.html">Risk disclosure</a></div></footer>
+</div>
+<script src="site-config.js"></script>
+<script>
+(function () {
+  var C = window.OWS_CONFIG || {};
+  document.querySelectorAll("a.mail").forEach(function (a) { a.href = "mailto:" + (C.contactEmail || ""); a.textContent = C.contactEmail || "us"; });
+})();
+</script>
+</body>
+</html>
