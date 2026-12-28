@@ -63,6 +63,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 
 <div id="step1" style="display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 6px"><label for="name" style="font-size: 14px; font-weight: 600">Full name</label><input id="name" autocomplete="name" maxlength="120" style="width: 100%; box-sizing: border-box; min-height: 48px; background: #0a0f15; border: 1px solid #263241; border-radius: 12px; color: #e8eef5; padding: 0 14px; font: inherit"></div>
+<input id="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-5000px;width:1px;height:1px;opacity:0">
 <div style="display: flex; flex-direction: column; gap: 6px"><label for="email" style="font-size: 14px; font-weight: 600">Email for your license key</label><input id="email" type="email" autocomplete="email" maxlength="200" placeholder="you@example.com" style="width: 100%; box-sizing: border-box; min-height: 48px; background: #0a0f15; border: 1px solid #263241; border-radius: 12px; color: #e8eef5; padding: 0 14px; font: inherit"></div>
 <label style="display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: #c9d4df; cursor: pointer"><input id="agree" type="checkbox" style="width: 20px; height: 20px; margin-top: 2px; accent-color: #4ef0a6; flex: none"><span>I understand options and futures trading carries a risk of loss, that this is trading software and not investment advice, and I agree to the <a href="terms.html">Terms</a> and <a href="risk.html">Risk disclosure</a>.</span></label>
 <div id="msg" role="alert" style="display: none; border: 1px solid #5e2a32; background: #2a1014; color: #ffc9ce; border-radius: 12px; padding: 12px 14px; font-size: 14px"></div>
@@ -89,21 +90,26 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <div><b style="color: #e8eef5">3.</b> When it arrives, follow the steps in the email to set up your bot.</div>
 <div><b style="color: #e8eef5">4.</b> Venmo doesn't renew on its own. Send <span class="p">$80</span> each month, before your key runs out, to keep Pro. If you stop, your bot drops to Lite.</div>
 </div>
-<div style="border-top: 1px solid #1d2733; padding-top: 12px; font-size: 13px; color: #9fb0c2">Prefer automatic monthly billing by card? <a href="join.html">Pay with card instead</a> ($100 / month).</div>
+<div style="border-top: 1px solid #1d2733; padding-top: 12px; font-size: 13px; color: #9fb0c2">Prefer automatic monthly billing by card? <a href="join.html">Pay with card instead</a> (<span data-price="card">$100</span> / month).</div>
 <div style="font-size: 13px; color: #9fb0c2">Not included: Railway hosting (about $5 / month) and any broker fees, paid to them directly.</div>
 </aside>
 </main></div><footer style="border-top: 1px solid #141c26; background: #070a0f"><div style="max-width: 1200px; margin: 0 auto; padding: 26px 24px; font-size: 13px; color: #9fb0c2">Options and futures trading involves substantial risk of loss. Options Workstation is trading software, not investment advice. © 2026 Options Workstation · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="risk.html">Risk disclosure</a></div></footer>
 </div>
 <script src="site-config.js"></script>
+<script src="prices.js"></script>
 <script src="qrcode.js"></script>
 <script>
 (function () {
   var C = window.OWS_CONFIG || {}, $ = function (id) { return document.getElementById(id); };
-  var user = (C.venmoUser || "").replace(/^@/, "").trim(), price = C.venmoPrice || 80;
+  var user = (C.venmoUser || "").replace(/^@/, "").trim(), price = (window.OWS_PRICES || {}).venmo || C.venmoPrice || 80;
   var mail = "mailto:" + (C.contactEmail || "");
   document.querySelectorAll("a.mail").forEach(function (a) { a.href = mail; a.textContent = C.contactEmail || "us"; });
   $("price").textContent = "$" + price;
   document.querySelectorAll(".p").forEach(function (e) { e.textContent = "$" + price; });
+  document.addEventListener("ows-prices", function (e) {   // the owner's current Venmo price from the bot
+    price = e.detail.venmo || price; $("price").textContent = "$" + price;
+    document.querySelectorAll(".p").forEach(function (x) { x.textContent = "$" + price; });
+  });
   if (!user) { $("closed").style.display = "block"; $("step1").style.display = "none"; return; }
   function fail(t) { var m = $("msg"); m.textContent = t; m.style.display = "block"; }
   $("go").addEventListener("click", function () {
@@ -119,6 +125,13 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
     var svg = $("qr").querySelector("svg"); svg.style.width = "240px"; svg.style.height = "240px";
     $("open").href = link; $("to").textContent = user; $("amt").textContent = "$" + price + ".00"; $("note").textContent = note;
     $("step1").style.display = "none"; $("step2").style.display = "flex";
+    if (C.ownerBotUrl) {   // let the owner know someone is paying by Venmo (texted + emailed); never blocks the page
+      try {
+        fetch(C.ownerBotUrl + "/api/billing/v1/venmo-intent", { method: "POST", mode: "no-cors", keepalive: true,
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({ name: name, email: email, price: price, website: ($("hp") || {}).value || "" }) });
+      } catch (e) {}
+    }
   });
   $("edit").addEventListener("click", function () { $("step2").style.display = "none"; $("step1").style.display = "flex"; });
 })();

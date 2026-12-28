@@ -59,9 +59,9 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <section class="card" style="flex: 1 1 520px; min-width: 0; padding: 32px; display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; flex-direction: column; gap: 6px"><div style="font-size: 13px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: #5fd4ff">Step 1 of 3 · Join</div><h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 38px; letter-spacing: -1px">Create your membership</h1><p style="margin: 0; color: #9fb0c2">Pay securely with Stripe. Your license key appears on the next page and is emailed to you straight away.</p></div>
 <fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px"><legend style="font-size: 14px; font-weight: 600; margin-bottom: 8px">Choose a plan</legend>
-<label class="plan"><input type="radio" name="plan" value="MONTHLY" checked><span><b>Pro, monthly</b><small>$100 / month</small></span></label>
-<label class="plan"><input type="radio" name="plan" value="YEARLY"><span><b>Pro, yearly</b><small>$1,000 / year (about 2 months free)</small></span></label>
-<label class="plan"><input type="radio" name="plan" value="TRIAL"><span><b>14-day free trial</b><small>Paper mode only. Card needed; charged $100 / month after 14 days unless you cancel</small></span></label>
+<label class="plan"><input type="radio" name="plan" value="MONTHLY" checked><span><b>Pro, monthly</b><small><span data-price="card">$100</span> / month</small></span></label>
+<label class="plan"><input type="radio" name="plan" value="YEARLY"><span><b>Pro, yearly</b><small><span data-price="yearly">$1,000</span> / year (about 2 months free)</small></span></label>
+<label class="plan"><input type="radio" name="plan" value="TRIAL"><span><b>14-day free trial</b><small>Paper mode only. Card needed; charged <span data-price="card">$100</span> / month after 14 days unless you cancel</small></span></label>
 </fieldset>
 <div style="display: flex; flex-direction: column; gap: 6px"><label for="name" style="font-size: 14px; font-weight: 600">Full name</label><input id="name" autocomplete="name" maxlength="120" style="width: 100%; box-sizing: border-box; min-height: 48px; background: #0a0f15; border: 1px solid #263241; border-radius: 12px; color: #e8eef5; padding: 0 14px; font: inherit"></div>
 <div style="display: flex; flex-direction: column; gap: 6px"><label for="email" style="font-size: 14px; font-weight: 600">Email</label><input id="email" type="email" autocomplete="email" maxlength="200" placeholder="you@example.com" style="width: 100%; box-sizing: border-box; min-height: 48px; background: #0a0f15; border: 1px solid #263241; border-radius: 12px; color: #e8eef5; padding: 0 14px; font: inherit"><span style="font-size: 13px; color: #9fb0c2">Your license key and receipts go here.</span></div>
@@ -73,8 +73,8 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <button id="pay" type="button" style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; border: 0; border-radius: 12px; background: #4ef0a6; color: #06080c; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer; box-shadow: 0 0 26px rgba(78,240,166,.35)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06080c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span id="pay-label">Continue to secure checkout</span></button>
 <div style="font-size: 13px; color: #9fb0c2; text-align: center">Card payments are handled by Stripe; we never see your card number. <b>Cancel anytime</b> with a one-line email to <a href="mailto:support@getoptionsworkstation.com" style="color: #6fb6ff">support@getoptionsworkstation.com</a>: no forms or calls, and you keep Pro until the end of the period you paid for.</div>
 <div id="more-ways" style="display: flex; align-items: center; gap: 12px; color: #6f8396; font-size: 13px; scroll-margin-top: 90px"><span style="flex: 1; height: 1px; background: #1d2733"></span>or<span style="flex: 1; height: 1px; background: #1d2733"></span></div>
-<a href="venmo.html" class="btn" style="gap: 10px; min-height: 52px; background: #008cff; color: #fff; font-size: 16px; box-shadow: 0 0 22px rgba(0,140,255,.3)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"></path></svg>Pay with Venmo: $80 / month</a>
-<div style="font-size: 13px; color: #9fb0c2; text-align: center">Venmo is checked by hand, so your key can take a few hours. Venmo doesn't renew on its own: you send $80 each month.</div>
+<a href="venmo.html" class="btn" style="gap: 10px; min-height: 52px; background: #008cff; color: #fff; font-size: 16px; box-shadow: 0 0 22px rgba(0,140,255,.3)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"></path></svg>Pay with Venmo: <span data-price="venmo">$80</span> / month</a>
+<div style="font-size: 13px; color: #9fb0c2; text-align: center">Venmo is checked by hand, so your key can take a few hours. Venmo doesn't renew on its own: you send <span data-price="venmo">$80</span> each month.</div>
 </section>
 <aside class="card" style="flex: 1 1 340px; min-width: 0; padding: 28px; display: flex; flex-direction: column; gap: 16px; border-color: #16402d">
 <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #9fb0c2; text-transform: uppercase; letter-spacing: 1.2px">Your plan</h2>
@@ -88,6 +88,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 </main></div><footer style="border-top: 1px solid #141c26; background: #070a0f"><div style="max-width: 1200px; margin: 0 auto; padding: 26px 24px; font-size: 13px; color: #9fb0c2">Options and futures trading involves substantial risk of loss. Options Workstation is trading software, not investment advice. © 2026 Options Workstation · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="risk.html">Risk disclosure</a></div></footer>
 </div>
 <script src="site-config.js"></script>
+<script src="prices.js"></script>
 <script>
 (function () {
   var cfg = window.OWS_CONFIG || {};
@@ -97,6 +98,15 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
     YEARLY: { name: "Pro, yearly", price: "$1,000", due: "$1,000.00", note: "Renews yearly. Cancel anytime.", code: false },
     TRIAL: { name: "14-day free trial", price: "$0", due: "$0.00", note: "Paper mode only. Then $100 / month (less with a discount code) unless you cancel before day 14.", code: true }
   };
+  function money(v, cents) { return "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: 2 }); }
+  function livePrices(p) {   // the owner's current prices (prices.js), replacing the defaults above
+    PLANS.MONTHLY.price = money(p.card); PLANS.MONTHLY.due = money(p.card, true);
+    PLANS.YEARLY.price = money(p.yearly); PLANS.YEARLY.due = money(p.yearly, true);
+    PLANS.TRIAL.note = "Paper mode only. Then " + money(p.card) + " / month (less with a discount code) unless you cancel before day 14.";
+    if ($("sum-plan")) show();
+  }
+  if (window.OWS_PRICES) livePrices(window.OWS_PRICES);
+  document.addEventListener("ows-prices", function (e) { livePrices(e.detail); });
   function plan() { return document.querySelector('input[name="plan"]:checked').value; }
   function show() {
     var p = PLANS[plan()];
