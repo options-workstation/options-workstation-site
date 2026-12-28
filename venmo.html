@@ -65,6 +65,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <div style="display: flex; flex-direction: column; gap: 6px"><label for="name" style="font-size: 14px; font-weight: 600">Full name</label><input id="name" autocomplete="name" maxlength="120" style="width: 100%; box-sizing: border-box; min-height: 48px; background: #0a0f15; border: 1px solid #263241; border-radius: 12px; color: #e8eef5; padding: 0 14px; font: inherit"></div>
 <input id="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-5000px;width:1px;height:1px;opacity:0">
 <div style="display: flex; flex-direction: column; gap: 6px"><label for="email" style="font-size: 14px; font-weight: 600">Email for your license key</label><input id="email" type="email" autocomplete="email" maxlength="200" placeholder="you@example.com" style="width: 100%; box-sizing: border-box; min-height: 48px; background: #0a0f15; border: 1px solid #263241; border-radius: 12px; color: #e8eef5; padding: 0 14px; font: inherit"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="code" style="font-size: 14px; font-weight: 600">Discount code <span style="color: #9fb0c2; font-weight: 400">(optional)</span></label><input id="code" autocomplete="off" maxlength="40" placeholder="Enter a code if you have one" style="width: 100%; box-sizing: border-box; min-height: 48px; background: #0a0f15; border: 1px solid #263241; border-radius: 10px; color: #e8eef6; font: inherit; font-size: 16px; padding: 0 14px; text-transform: uppercase"><style>#code::placeholder{text-transform:none}</style><div id="codeok" style="display: none; font-size: 14px; color: #4ef0a6"></div></div>
 <label style="display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: #c9d4df; cursor: pointer"><input id="agree" type="checkbox" style="width: 20px; height: 20px; margin-top: 2px; accent-color: #4ef0a6; flex: none"><span>I understand options and futures trading carries a risk of loss, that this is trading software and not investment advice, and I agree to the <a href="terms.html">Terms</a> and <a href="risk.html">Risk disclosure</a>.</span></label>
 <div id="msg" role="alert" style="display: none; border: 1px solid #5e2a32; background: #2a1014; color: #ffc9ce; border-radius: 12px; padding: 12px 14px; font-size: 14px"></div>
 <button id="go" type="button" style="min-height: 56px; border: 0; border-radius: 12px; background: #008cff; color: #fff; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer; box-shadow: 0 0 26px rgba(0,140,255,.35)">Show my Venmo code</button>
@@ -118,7 +119,21 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
     if (!name) return fail("Please enter your name.");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("Please enter a valid email address.");
     if (!$("agree").checked) return fail("Please check the box to agree to the Terms and Risk disclosure.");
-    var note = "Options Workstation Pro monthly - " + name + " - " + email;
+    var code = $("code").value.trim().toUpperCase();
+    if (!code) return show(name, email, price, "");
+    if (!C.ownerBotUrl) return fail("Discount codes can't be checked right now. Leave it blank or email us.");
+    $("go").disabled = true;
+    fetch(C.ownerBotUrl + "/api/billing/v1/venmo-code?code=" + encodeURIComponent(code))
+      .then(function (r) { return r.ok ? r.json() : { ok: false, reason: r.status === 429 ? "Too many tries. Wait a bit and try again." : "Couldn't check the code right now. Try again in a minute." }; })
+      .then(function (d) {
+        $("go").disabled = false;
+        if (!d.ok) return fail((d.reason || "That discount code isn't valid") + ".");
+        $("codeok").textContent = "Code " + d.code + " applied: $" + d.price + " / month"; $("codeok").style.display = "block";
+        show(name, email, d.price, d.code);
+      }).catch(function () { $("go").disabled = false; fail("Couldn't check the code right now. Try again in a minute."); });
+  });
+  function show(name, email, price, code) {
+    var note = "Options Workstation Pro monthly - " + name + " - " + email + (code ? " - code " + code : "");
     var link = "https://venmo.com/" + encodeURIComponent(user) + "?txn=pay&audience=private&amount=" + price + "&note=" + encodeURIComponent(note);
     var q = qrcode(0, "M"); q.addData(link); q.make();
     $("qr").innerHTML = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true, alt: "Venmo payment code" });
@@ -129,10 +144,10 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
       try {
         fetch(C.ownerBotUrl + "/api/billing/v1/venmo-intent", { method: "POST", mode: "no-cors", keepalive: true,
           headers: { "Content-Type": "text/plain" },
-          body: JSON.stringify({ name: name, email: email, price: price, website: ($("hp") || {}).value || "" }) });
+          body: JSON.stringify({ name: name, email: email, price: price, code: code, website: ($("hp") || {}).value || "" }) });
       } catch (e) {}
     }
-  });
+  }
   $("edit").addEventListener("click", function () { $("step2").style.display = "none"; $("step1").style.display = "flex"; });
 })();
 </script>
