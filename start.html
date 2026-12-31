@@ -57,7 +57,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://getoptionsworkstation.com/img/og-image.jpg">
 <style>
-.gate{transition:opacity .2s}.gate.dim{opacity:.45}
+#s1.done{border-color:#16402d}#s1.done .num{background:#4ef0a6;color:#04110b}
 .go{display:flex;align-items:center;justify-content:center;min-height:58px;border-radius:12px;background:#4ef0a6;color:#06080c;font-weight:700;font-size:18px;text-decoration:none;margin-top:10px}
 .go:hover{color:#06080c;filter:brightness(1.08)}
 .go2{background:transparent;border:1px solid #4ef0a6;color:#4ef0a6}.go2:hover{color:#4ef0a6}
@@ -106,7 +106,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 </div>
 </section>
 
-<section class="card step gate dim" id="s2">
+<section class="card step" id="s2">
 <div class="num">2</div>
 <div>
 <h2>Build your bot</h2>
@@ -124,7 +124,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 </div>
 </section>
 
-<section class="card step gate dim" id="s3">
+<section class="card step" id="s3">
 <div class="num">3</div>
 <div>
 <h2>Activate it with your license key</h2>
@@ -138,7 +138,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
 </div>
 </section>
 
-<section class="card step gate dim" id="s4">
+<section class="card step" id="s4">
 <div class="num">4</div>
 <div>
 <h2>Finish setup inside your bot</h2>
@@ -157,8 +157,10 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
   var cfg = window.OWS_CONFIG || {};
   if (cfg.deployUrl) document.getElementById("deploy").href = cfg.deployUrl;
   var box = document.getElementById("signedin");
+  // Steps are never dimmed: people come back from Railway without ticking the box, and an email app's own
+  // browser can forget it. Ticking only marks step 1 as done.
   function show() {
-    ["s2", "s3", "s4"].forEach(function (id) { document.getElementById(id).classList.toggle("dim", !box.checked); });
+    document.getElementById("s1").classList.toggle("done", box.checked);
     try { localStorage.setItem("ows_signedin", box.checked ? "1" : ""); } catch (e) {}
   }
   try { box.checked = localStorage.getItem("ows_signedin") === "1"; } catch (e) {}
