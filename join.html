@@ -131,7 +131,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
     }
     if (!name) return fail("Please enter your name.");
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail("Please enter a valid email.");
-    if (!$("agree").checked) return fail("Please tick the box to confirm you understand the risks and agree to the Terms.");
+    if (!$("agree").checked) return fail("Please click the box to confirm you understand the risks and agree to the Terms.");
     var btn = $("pay"); btn.disabled = true; $("pay-label").textContent = "Opening secure checkout...";
     fetch(cfg.botApiUrl + "/api/billing/v1/checkout", {
       method: "POST", headers: { "Content-Type": "application/json" },

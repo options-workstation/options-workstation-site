@@ -158,8 +158,8 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-
   var cfg = window.OWS_CONFIG || {};
   if (cfg.deployUrl) document.getElementById("deploy").href = cfg.deployUrl;
   var box = document.getElementById("signedin");
-  // Steps are never dimmed: people come back from Railway without ticking the box, and an email app's own
-  // browser can forget it. Ticking only marks step 1 as done.
+  // Steps are never dimmed: people come back from Railway without clicking the box, and an email app's own
+  // browser can forget it. Clicking it only marks step 1 as done.
   function show() {
     document.getElementById("s1").classList.toggle("done", box.checked);
     try { localStorage.setItem("ows_signedin", box.checked ? "1" : ""); } catch (e) {}
